@@ -1,5 +1,6 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { requireApiKey } from "../auth/apiKey.js";
+import { allowRequest } from "../lib/rateLimit.js";
 import { createTodo } from "../services/todoService.js";
 
 interface CreateBody {
@@ -15,6 +16,18 @@ export async function handleCreateTodo(
   res: ServerResponse,
 ): Promise<void> {
   if (!requireApiKey(req, res)) return;
+
+  const rateKey =
+    (typeof req.headers["x-api-key"] === "string"
+      ? req.headers["x-api-key"]
+      : undefined) ??
+    req.socket.remoteAddress ??
+    "anonymous";
+  if (!allowRequest(rateKey)) {
+    res.writeHead(429, { "content-type": "application/json" });
+    res.end(JSON.stringify({ error: "rate_limited" }));
+    return;
+  }
 
   const body = await readJson(req);
   const title = (body as CreateBody).title;
