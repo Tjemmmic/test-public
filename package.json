@@ -1,0 +1,14 @@
+{
+  "name": "test-public",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A tiny in-memory todo API, used as a fixture for an architecture-drift auditing workflow.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node --experimental-strip-types src/index.ts",
+    "start": "node --experimental-strip-types src/index.ts"
+  }
+}
