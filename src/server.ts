@@ -1,5 +1,6 @@
 import { createServer as createHttpServer, type Server } from "node:http";
 import { logger } from "./lib/logger.js";
+import { handleCompleteTodo } from "./routes/completeTodo.js";
 import { handleCreateTodo } from "./routes/createTodo.js";
 import { handleListTodos } from "./routes/listTodos.js";
 
@@ -19,6 +20,11 @@ export function createServer(): Server {
     }
     if (req.method === "POST" && url === "/todos") {
       void handleCreateTodo(req, res);
+      return;
+    }
+    const completeMatch = url.match(/^\/todos\/([^/]+)\/complete$/);
+    if (req.method === "POST" && completeMatch) {
+      handleCompleteTodo(req, res, completeMatch[1]);
       return;
     }
 
