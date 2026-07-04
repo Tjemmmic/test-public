@@ -1,5 +1,10 @@
 import { generateId } from "../lib/id.js";
-import { addTodo, getAllTodos, type Todo } from "../store/todoStore.js";
+import {
+  addTodo,
+  getAllTodos,
+  markDone,
+  type Todo,
+} from "../store/todoStore.js";
 
 /**
  * Todo business logic: id generation and validation live here so the route
@@ -14,4 +19,8 @@ export function createTodo(title: string): Todo {
 
 export function listTodos(): Todo[] {
   return getAllTodos();
+}
+
+export function completeTodo(id: string): Todo | undefined {
+  return markDone(id);
 }

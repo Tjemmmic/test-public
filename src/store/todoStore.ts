@@ -17,3 +17,10 @@ export function addTodo(todo: Todo): void {
 export function getAllTodos(): Todo[] {
   return [...todos.values()];
 }
+
+export function markDone(id: string): Todo | undefined {
+  const todo = todos.get(id);
+  if (!todo) return undefined;
+  todo.done = true;
+  return todo;
+}
